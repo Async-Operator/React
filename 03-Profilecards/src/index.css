@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'helvetica neue';
+}
+
+html,
+body {
+    min-height: 100vh;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.691);
+    color: white;
+}
+
+#parent{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+#card{
+    position: relative;
+    height: 300px;
+    width: 250px;
+    border-radius: 10px;
+    padding: 1px;
+    margin: 30px;
+    overflow: hidden;
+    background-color: rgb(0, 229, 255);
+}
+
+#card img{
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+#Desc{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    padding: 55px 15px 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    border-radius: 0 0 10px 10px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.25) 25%,
+        rgba(0, 217, 255, 0.4) 75%,
+        rgba(0, 221, 255, 0.7) 100%
+    );
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#Desc h1 {
+    font-size: 21px;
+    line-height: 1.1;
+
+    font-family:
+        "Trebuchet MS",
+        "Lucida Sans Unicode",
+        "Lucida Grande",
+        Arial,
+        sans-serif;
+
+    color: rgb(218, 203, 203);
+    
+}
+
+#Desc p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.profile-bottom {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-bottom button{
+    
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    padding: 8px 18px;
+
+    background-color: white;
+    color: #222;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    transition: 0.2s ease;
+
+}
+
+.followers {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 16px;
+}
+
