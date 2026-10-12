@@ -15,7 +15,7 @@ const Footer = () => {
             grow faster and work smarter.
           </p>
 
-          <div className="flex gap-5 mt-6 text-xl">
+          <div className="flex gap-5 mt-6 text-xl cursor-pointer">
             <i className="fi fi-brands-instagram hover:text-gray-400 cursor-pointer"></i>
             <i className="fi fi-brands-linkedin hover:text-gray-400 cursor-pointer"></i>
             <i className="fi fi-brands-facebook hover:text-gray-400 cursor-pointer"></i>
@@ -26,7 +26,7 @@ const Footer = () => {
         {/* Platform */}
         <div>
           <h3 className="font-semibold text-lg mb-5">Platform</h3>
-          <ul className="space-y-3 text-gray-400">
+          <ul className="space-y-3 text-gray-400 cursor-pointer">
             <li>AI Sales</li>
             <li>Automation</li>
             <li>Analytics</li>
@@ -37,7 +37,7 @@ const Footer = () => {
         {/* Solutions */}
         <div>
           <h3 className="font-semibold text-lg mb-5">Solutions</h3>
-          <ul className="space-y-3 text-gray-400">
+          <ul className="space-y-3 text-gray-400 cursor-pointer">
             <li>For Startups</li>
             <li>For Enterprises</li>
             <li>Sales Teams</li>
@@ -48,7 +48,7 @@ const Footer = () => {
         {/* Company */}
         <div>
           <h3 className="font-semibold text-lg mb-5">Company</h3>
-          <ul className="space-y-3 text-gray-400">
+          <ul className="space-y-3 text-gray-400 cursor-pointer">
             <li>About Us</li>
             <li>Careers</li>
             <li>Contact</li>
