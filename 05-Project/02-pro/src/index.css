@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+/* Continuous image pan */
+.image-linear-motion {
+  width: 110%;
+  max-width: none;
+  animation: image-pan 9s linear infinite;
+}
+
+@keyframes image-pan {
+  from {
+    transform: translateX(-4%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Continuous logo marquee */
+.logo-linear-motion {
+  animation: logo-marquee 9s linear infinite;
+}
+
+.logo-linear-motion:hover {
+  animation-play-state:paused;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
