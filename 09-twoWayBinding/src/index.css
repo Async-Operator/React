@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    padding: 50px;
+}
+form{
+    display: flex;
+    gap: 10px;
+}
+input{
+    padding: 10px;
+    font-size: medium;
+
+}
+input:focus{
+    outline: 0;
+}
+button{
+    padding: 10px;
+    font-size: medium;
+    cursor: pointer;
+}
