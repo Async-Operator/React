@@ -1,14 +1,16 @@
+import { useState } from "react";
+
 
 const App = () => {
  
+    const [result , setResult] = useState(0);
 
     const sum = () =>{
         const a = Number(document.getElementById("one").value);
         const b = Number(document.getElementById("two").value);
 
-        const ans = a + b;
+        setResult(a + b);
 
-        document.getElementById("result").innerText = ans;
     }
 
 
@@ -26,7 +28,7 @@ const App = () => {
             <div className="flex gap-4 h-13 max-w-70 p-1">
                 <button className="bg-green-600 text-white cursor-pointer rounded w-25 text-xl" onClick={sum}>SUM</button>
 
-                <h2 id="result" className="cursor-pointer rounded w-25 bg-red-400 text-center p-2 text-xl"></h2>
+                <h2 id="result" className="cursor-pointer rounded w-25 bg-red-400 text-center p-2 text-xl">{result}</h2>
             </div>
 
         </div>
