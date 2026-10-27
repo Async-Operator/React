@@ -5,7 +5,9 @@ const App = () => {
     const [title, setTitle] = useState("")
     const [details, setDetails] = useState('')
 
-    const [task, setTask] = useState([])
+    const [task, setTask] = useState(()=>{
+        return JSON.parse(localStorage.getItem("Task")||[])
+    })
 
 
     const submithandler = (e)=>{
@@ -20,6 +22,7 @@ const App = () => {
 
         setDetails("")
         setTitle("")
+        localStorage.setItem("Task",JSON.stringify(copyTask))
     }
 
 
@@ -27,8 +30,12 @@ const App = () => {
         const copyTask = [...task];
         copyTask.splice(idx,1)
         setTask(copyTask)
+        localStorage.setItem("Task", JSON.stringify(copyTask));
 
     }
+
+    
+
 
 return (
     <div className='h-screen lg:flex bg-gray-700 text-white'>
@@ -73,8 +80,8 @@ return (
             <h1 className='text-4xl font-bold'>Recent Notes</h1>
                 <div className='flex flex-wrap items-start  justify-start gap-5 mt-6 h-[90%] overflow-auto'>
                     {task.map(function(elem,idx){
-                        return <div key={idx} className= "flex flex-col justify-between items-start relative h-52 w-40 rounded-xl p-4 bg-yellow-200 ">
-                            <div>
+                        return <div key={idx} className= "flex flex-col justify-between items-start relative h-52 w-40 rounded-xl p-4 bg-white">
+                            <div className="text-black">
                                 <h3 className="text-2xl mb-3 font-bold text-black">{elem.title}</h3>
                                 <p className="text-gray-600">{elem.details}</p>
                             </div>
