@@ -1,1 +1,1 @@
-In this file we are knowing all concept of react
+In this file we are learning all concept of react
