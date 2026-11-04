@@ -1,0 +1,258 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+components/
+  Footer.jsx
+  Navbar.jsx
+pages/
+  About.jsx
+  Home.jsx
+  Men.jsx
+  Notfound.jsx
+  Product.jsx
+  Women.jsx
+App.css
+App.jsx
+index.css
+main.jsx
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="components/Footer.jsx">
+const Footer = () => {
+    return (
+        <div className=" bg-cyan-100 text-3xl text-black absolute bottom-0 w-full flex items-center justify-center px-8 py-5" >
+            <h3>This is Footer !</h3>
+        </div>
+    )
+}
+
+export default Footer
+</file>
+
+<file path="components/Navbar.jsx">
+import { Link } from "react-router-dom"
+
+const Navbar = () => {
+  return (
+    <div className="flex justify-between px-8 py-6 bg-green-900">
+
+        <h2 className="font-bold text-3xl">Sheryians</h2>
+
+        <div className="flex gap-8 text-2xl">
+            <Link to="/">Home</Link>
+            <Link to="/Product">Product</Link>
+            <Link to="/About">About</Link>
+        </div>
+
+    </div>
+  )
+}
+
+export default Navbar
+</file>
+
+<file path="pages/About.jsx">
+const About = () => {
+  return (
+    <div>
+        <h1>AboutPage</h1>
+    </div>
+  )
+}
+
+export default About
+</file>
+
+<file path="pages/Home.jsx">
+const Home = () => {
+    return (
+        <div>
+            <h1>HomePage</h1>
+        </div>
+    )
+}
+
+export default Home
+</file>
+
+<file path="pages/Men.jsx">
+const Men = () => {
+  return (
+    <div>
+        <h1>
+            Men's Collection
+        </h1>
+    </div>
+  )
+}
+
+export default Men
+</file>
+
+<file path="pages/Notfound.jsx">
+const Notfound = () => {
+  return (
+    <div>
+        <h1 className="text-red-500"> 404|Page Not Found</h1>
+    </div>
+  )
+}
+
+export default Notfound
+</file>
+
+<file path="pages/Product.jsx">
+import { Link, Outlet } from "react-router-dom"
+
+const Product = () => {
+    return (
+        <div className="flex flex-col justify-center items-center p-5 gap-5">
+
+            <div className="flex gap-5">
+                <Link
+                    className="border px-5 py-2 bg-blue-300 text-black font-bold rounded"
+                    to="/Product/Men">
+                    Men's
+                </Link>
+
+                <Link
+                    className="border px-5 py-2 bg-blue-300 text-black font-bold rounded"
+                    to="/Product/Women">
+                    Women's
+                </Link>
+            </div>
+
+            <Outlet />
+
+        </div>
+    )
+}
+
+export default Product
+</file>
+
+<file path="pages/Women.jsx">
+const Women = () => {
+  return (
+    <div>
+        <h1>
+            Women's Collection
+        </h1>
+    </div>
+  )
+}
+
+export default Women
+</file>
+
+<file path="App.css">
+
+</file>
+
+<file path="App.jsx">
+import Footer from './components/Footer'
+import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import About from './pages/About'
+import Product from './pages/Product'
+import Men from './pages/Men'
+import { Routes,Route } from 'react-router-dom'
+import Notfound from './pages/Notfound'
+import Women from './pages/Women'
+
+const App = () => {
+    return (
+        <div className="min-h-screen flex flex-col bg-black text-white">
+            <Navbar/>
+                <Routes>
+                    <Route path='/' element={<Home/>}>Home</Route>
+                    <Route path='/About' element={<About/>}>About</Route>
+                    <Route path='/Product' element={<Product/>}>
+                        <Route path='/Men' element={<Men/>}></Route>
+                        <Route path='/Women' element={<Women/>}></Route>
+                    </Route>
+
+                    <Route path='*' element={<Notfound/>}/>
+                </Routes>
+            <Footer/>
+        </div>  
+    )
+}
+
+export default App
+</file>
+
+<file path="index.css">
+@import "tailwindcss";
+
+h1{
+    font-size: 80px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-decoration: underline;
+    font-weight: 600;
+    white-space: nowrap;
+}
+</file>
+
+<file path="main.jsx">
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import { BrowserRouter } from 'react-router'
+import { StrictMode } from 'react'
+
+createRoot(document.getElementById('root')).render(
+    <StrictMode>
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
+    </StrictMode>,
+)
+</file>
+
+</files>
